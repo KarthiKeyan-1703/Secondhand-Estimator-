@@ -1,0 +1,147 @@
+{% extends 'base.html' %}
+
+{% block title %}Admin Dashboard - ValuMate AI{% endblock %}
+
+{% block content %}
+<div class="container my-4">
+    <div class="d-flex justify-content-between align-items-center mb-4 pb-2 border-bottom">
+        <div>
+            <h2 class="fw-bold mb-1"><i class="fa-solid fa-shield-halved text-warning me-2"></i> Custom Admin Control Panel</h2>
+            <p class="text-muted mb-0">System health monitoring, database records, API logs, and execution diagnostics.</p>
+        </div>
+        <span class="badge bg-dark px-3 py-2">System Status: Operational</span>
+    </div>
+
+    <!-- Status Cards -->
+    <div class="row g-3 mb-4">
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm rounded-3 bg-primary text-white p-3">
+                <div class="small">Registered Users</div>
+                <div class="display-6 fw-bold">{{ users_count }}</div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm rounded-3 bg-success text-white p-3">
+                <div class="small">Total Product Estimates</div>
+                <div class="display-6 fw-bold">{{ total_estimates }}</div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm rounded-3 bg-info text-dark p-3">
+                <div class="small">Products Appraised</div>
+                <div class="display-6 fw-bold">{{ products_count }}</div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm rounded-3 bg-warning text-dark p-3">
+                <div class="small">Average Estimate Value</div>
+                <div class="fs-4 fw-bold mt-2">{{ avg_val_fmt }}</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Category Breakdown & System Services -->
+    <div class="row g-4 mb-4">
+        <div class="col-md-6">
+            <div class="card border-0 shadow-sm rounded-4 h-100">
+                <div class="card-header bg-white py-3">
+                    <h5 class="fw-bold mb-0"><i class="fa-solid fa-chart-pie me-2 text-primary"></i> Category Estimates Distribution</h5>
+                </div>
+                <div class="card-body p-4">
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <span><i class="fa-solid fa-mobile-screen me-2 text-primary"></i> Mobile Phones</span>
+                            <span class="badge bg-primary rounded-pill">{{ mobile_count }}</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <span><i class="fa-solid fa-laptop me-2 text-success"></i> Laptops</span>
+                            <span class="badge bg-success rounded-pill">{{ laptop_count }}</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <span><i class="fa-solid fa-couch me-2 text-warning"></i> Furniture</span>
+                            <span class="badge bg-warning text-dark rounded-pill">{{ furniture_count }}</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card border-0 shadow-sm rounded-4 h-100">
+                <div class="card-header bg-white py-3">
+                    <h5 class="fw-bold mb-0"><i class="fa-solid fa-server me-2 text-secondary"></i> Service Health Status</h5>
+                </div>
+                <div class="card-body p-4">
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <span>MongoDB Connection</span>
+                            {% if is_mongo_live %}
+                                <span class="badge bg-success">Connected (PyMongo Live)</span>
+                            {% else %}
+                                <span class="badge bg-warning text-dark">In-Memory Fallback Active</span>
+                            {% endif %}
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <span>Google Gemini AI API</span>
+                            {% if is_gemini_active %}
+                                <span class="badge bg-success">Active & Configured</span>
+                            {% else %}
+                                <span class="badge bg-secondary">Rule Engine Fallback</span>
+                            {% endif %}
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <span>Random Forest ML Model</span>
+                            {% if is_ml_active %}
+                                <span class="badge bg-success">Trained Model Loaded</span>
+                            {% else %}
+                                <span class="badge bg-info text-dark">Rule Baseline Active</span>
+                            {% endif %}
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- API Logs Table -->
+    <div class="card border-0 shadow-sm rounded-4 mb-4">
+        <div class="card-header bg-white py-3">
+            <h5 class="fw-bold mb-0"><i class="fa-solid fa-terminal me-2 text-danger"></i> System API Execution Logs</h5>
+        </div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0 small">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Service</th>
+                            <th>Timestamp</th>
+                            <th>Status</th>
+                            <th>Duration (ms)</th>
+                            <th>Error Details</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for log in api_logs %}
+                            <tr>
+                                <td class="fw-bold">{{ log.service }}</td>
+                                <td class="text-muted">{{ log.request_timestamp|slice:":19" }}</td>
+                                <td>
+                                    {% if log.success %}
+                                        <span class="badge bg-success">Success ({{ log.status_code }})</span>
+                                    {% else %}
+                                        <span class="badge bg-danger">Failed</span>
+                                    {% endif %}
+                                </td>
+                                <td>{{ log.duration_ms }} ms</td>
+                                <td class="text-danger">{{ log.error_message|default:"None" }}</td>
+                            </tr>
+                        {% empty %}
+                            <tr><td colspan="5" class="text-center text-muted py-3">No API log records recorded yet.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

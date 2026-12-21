@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block title %}Login - AI Second-Hand Product Value Estimator{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="card border-0 shadow-lg rounded-4">
+                <div class="card-body p-4 p-md-5">
+                    <div class="text-center mb-4">
+                        <i class="fa-solid fa-right-to-bracket text-primary display-4 mb-2"></i>
+                        <h3 class="fw-bold">Welcome Back</h3>
+                        <p class="text-muted small">Login to access your saved resale estimates and price alerts.</p>
+                    </div>
+
+                    <form method="POST">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Username or Email</label>
+                            {{ form.username_or_email }}
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label fw-semibold">Password</label>
+                            {{ form.password }}
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold rounded-3 shadow-sm">
+                            <i class="fa-solid fa-right-to-bracket me-2"></i> Login
+                        </button>
+                    </form>
+
+                    <div class="text-center mt-4 pt-3 border-top">
+                        <p class="small text-muted mb-0">Don't have an account? <a href="{% url 'register' %}" class="fw-bold text-primary">Register Here</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

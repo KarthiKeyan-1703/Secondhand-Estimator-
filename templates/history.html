@@ -1,0 +1,113 @@
+{% extends 'base.html' %}
+
+{% block title %}Estimate History - ValuMate AI{% endblock %}
+
+{% block content %}
+<div class="container my-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold mb-1"><i class="fa-solid fa-clock-rotate-left text-primary me-2"></i> Estimate History</h2>
+            <p class="text-muted mb-0">Track your historical product valuations and resale market trends over time.</p>
+        </div>
+        <a href="{% url 'estimate' %}" class="btn btn-primary"><i class="fa-solid fa-plus me-1"></i> New Estimate</a>
+    </div>
+
+    {% if history_items|length > 1 %}
+        <!-- Historical Value Chart Over Time -->
+        <div class="card border-0 shadow-sm rounded-4 mb-4">
+            <div class="card-header bg-white py-3">
+                <h5 class="fw-bold mb-0"><i class="fa-solid fa-chart-line text-success me-2"></i> Valuations Over Time</h5>
+            </div>
+            <div class="card-body p-4" style="height: 250px;">
+                <canvas id="tsChart"></canvas>
+            </div>
+        </div>
+    {% endif %}
+
+    <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+        <div class="card-body p-0">
+            {% if history_items %}
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Date</th>
+                                <th>Category</th>
+                                <th>Product Details</th>
+                                <th>Estimated Value</th>
+                                <th>Recommended Listing</th>
+                                <th>Confidence</th>
+                                <th class="text-end">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for item in history_items %}
+                                <tr>
+                                    <td class="small text-muted">{{ item.created_at|slice:":10" }}</td>
+                                    <td><span class="badge bg-primary">{{ item.category }}</span></td>
+                                    <td class="fw-bold">{{ item.brand }} {{ item.model }}</td>
+                                    <td class="fw-bold text-success">{{ item.formatted_price }}</td>
+                                    <td class="text-muted">{{ item.formatted_rec }}</td>
+                                    <td>
+                                        <div class="d-flex align-items-center gap-2">
+                                            <div class="progress flex-grow-1" style="height: 6px; width: 60px;">
+                                                <div class="progress-bar bg-info" role="progressbar" style="width: {{ item.confidence_score }}%;"></div>
+                                            </div>
+                                            <span class="small text-muted">{{ item.confidence_score }}%</span>
+                                        </div>
+                                    </td>
+                                    <td class="text-end">
+                                        <a href="{% url 'result' item.id %}" class="btn btn-sm btn-outline-primary me-1"><i class="fa-solid fa-eye"></i> View</a>
+                                        <a href="{% url 'delete_history' item.id %}" class="btn btn-sm btn-outline-danger" onclick="return confirm('Are you sure you want to delete this history record?');"><i class="fa-solid fa-trash"></i></a>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <div class="text-center py-5">
+                    <i class="fa-solid fa-box-open text-muted display-3 mb-3"></i>
+                    <p class="text-muted">No saved estimates found in your history.</p>
+                    <a href="{% url 'estimate' %}" class="btn btn-primary"><i class="fa-solid fa-wand-magic-sparkles me-1"></i> Estimate Now</a>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+{% if history_items|length > 1 %}
+<script>
+    const tsLabels = {{ ts_labels_json|safe }};
+    const tsPrices = {{ ts_prices_json|safe }};
+
+    const ctx = document.getElementById('tsChart').getContext('2d');
+    new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: tsLabels,
+            datasets: [{
+                label: 'Estimated Price (₹)',
+                data: tsPrices,
+                borderColor: '#198754',
+                backgroundColor: 'rgba(25, 135, 84, 0.1)',
+                fill: true,
+                tension: 0.2
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: { callback: function(val) { return '₹' + val; } }
+                }
+            }
+        }
+    });
+</script>
+{% endif %}
+{% endblock %}

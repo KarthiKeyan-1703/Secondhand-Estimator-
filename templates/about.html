@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block title %}About — ValuMate AI{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="card border-0 shadow-sm rounded-4">
+                <div class="card-body p-5">
+                    <h2 class="fw-bold mb-3 text-gradient">About ValuMate AI</h2>
+                    <p class="lead text-secondary">
+                        ValuMate AI estimates fair resale prices for used mobiles, laptops, and furniture by combining your product details, condition scoring, and comparable market listings.
+                    </p>
+                    <hr class="my-4">
+                    <h4 class="fw-bold mb-3"><i class="fa-solid fa-layer-group text-primary me-2"></i> How it's built</h4>
+                    <p class="text-muted">
+                        A quick breakdown of the pieces behind each estimate:
+                    </p>
+                    <ul class="list-group list-group-flush mb-4">
+                        <li class="list-group-item bg-transparent"><i class="fa-solid fa-check-circle text-success me-2"></i> <strong>Condition scoring:</strong> Uses Google Gemini when an API key is configured, and falls back to rule-based deductions from the specs and wear you enter.</li>
+                        <li class="list-group-item bg-transparent"><i class="fa-solid fa-check-circle text-success me-2"></i> <strong>Market listings:</strong> Queries the eBay Browse API when credentials are set, or reads sample listings from <code>data/fallback_market_data.json</code>.</li>
+                        <li class="list-group-item bg-transparent"><i class="fa-solid fa-check-circle text-success me-2"></i> <strong>Outlier filtering:</strong> Trims extreme prices with the IQR method before computing the median.</li>
+                        <li class="list-group-item bg-transparent"><i class="fa-solid fa-check-circle text-success me-2"></i> <strong>Depreciation &amp; adjustments:</strong> Category-specific rates for age, condition, warranty, accessories, usage, and city.</li>
+                        <li class="list-group-item bg-transparent"><i class="fa-solid fa-check-circle text-success me-2"></i> <strong>ML blend:</strong> Blends in a <code>scikit-learn</code> Random Forest prediction (30% weight) when the trained model file is present.</li>
+                        <li class="list-group-item bg-transparent"><i class="fa-solid fa-check-circle text-success me-2"></i> <strong>Storage:</strong> SQLite handles Django auth and sessions, while MongoDB (with an in-memory fallback) stores products, listings, and estimate history.</li>
+                    </ul>
+
+                    <h4 class="fw-bold mb-3"><i class="fa-solid fa-shield-halved text-warning me-2"></i> Disclaimer</h4>
+                    <div class="alert alert-warning border-warning">
+                        These numbers are approximate resale-value ranges meant as a starting point for buyers and sellers, not guaranteed sale prices.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+
+{% block title %}AI Condition Analysis - ValuMate AI{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+                <div class="card-header bg-dark text-white p-4 d-flex justify-content-between align-items-center">
+                    <div>
+                        <h4 class="fw-bold mb-1"><i class="fa-solid fa-brain text-primary me-2"></i> AI Condition Assessment</h4>
+                        <p class="text-secondary small mb-0">Multimodal Gemini AI Condition Evaluation</p>
+                    </div>
+                    <span class="badge bg-primary px-3 py-2 fs-6">Score: {{ ai_doc.condition_score }}/100</span>
+                </div>
+                <div class="card-body p-4 p-md-5">
+
+                    <div class="row align-items-center mb-4 pb-4 border-bottom">
+                        <div class="col-md-6">
+                            <h5 class="text-muted mb-1">Detected Condition</h5>
+                            <h2 class="fw-bold text-gradient">{{ ai_doc.detected_condition }}</h2>
+                            <p class="small text-muted mb-0">Product: {{ ai_doc.extracted_brand }} {{ ai_doc.extracted_model }}</p>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold small">AI Assessment Confidence: {{ ai_doc.confidence }}%</label>
+                            <div class="progress" style="height: 12px;">
+                                <div class="progress-bar bg-success" role="progressbar" style="width: {{ ai_doc.confidence }}%;"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <h5 class="fw-bold"><i class="fa-solid fa-circle-exclamation text-warning me-2"></i> Visible Physical Issues</h5>
+                        {% if ai_doc.visible_damage %}
+                            <ul class="list-group list-group-flush">
+                                {% for issue in ai_doc.visible_damage %}
+                                    <li class="list-group-item bg-transparent text-danger"><i class="fa-solid fa-xmark me-2"></i> {{ issue }}</li>
+                                {% endfor %}
+                            </ul>
+                        {% else %}
+                            <p class="text-success"><i class="fa-solid fa-check me-2"></i> No major physical defects detected.</p>
+                        {% endif %}
+                    </div>
+
+                    <div class="mb-4">
+                        <h5 class="fw-bold"><i class="fa-solid fa-comment-dots text-info me-2"></i> AI Assessment Reason</h5>
+                        <p class="p-3 bg-light rounded-3 text-secondary">{{ ai_doc.ai_reason }}</p>
+                    </div>
+
+                    <div class="text-end">
+                        <a href="javascript:history.back()" class="btn btn-secondary"><i class="fa-solid fa-arrow-left me-1"></i> Back to Result</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

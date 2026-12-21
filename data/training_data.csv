@@ -1,0 +1,25 @@
+category,brand,model,age,original_price,condition_score,warranty,usage,market_median,sold_price
+mobile,Samsung,Galaxy S23,1.5,70000,85,yes,Normal,38000,39500
+mobile,Apple,iPhone 13,2.0,65000,80,no,Light,32000,34000
+mobile,Apple,iPhone 14 Pro,1.0,120000,92,yes,Light,75000,78000
+mobile,OnePlus,OnePlus 11,1.5,56000,78,no,Normal,28000,29000
+mobile,Samsung,Galaxy A54,1.0,38000,88,yes,Light,22000,23000
+mobile,Xiaomi,Redmi Note 12 Pro,2.0,24000,70,no,Heavy,10500,10000
+mobile,Apple,iPhone 12,3.0,60000,65,no,Normal,23000,22500
+mobile,Samsung,Galaxy S22 Ultra,2.0,109000,75,no,Normal,48000,47000
+mobile,Realme,GT Neo 3,1.5,34000,72,no,Normal,16000,15500
+laptop,Dell,Inspiron 15,2.0,65000,75,no,Normal,32000,31000
+laptop,Apple,MacBook Air M1,2.5,92000,85,no,Light,52000,53500
+laptop,Apple,MacBook Pro M2,1.0,149000,95,yes,Light,110000,112000
+laptop,HP,Pavilion 14,1.5,58000,80,yes,Normal,34000,35000
+laptop,Lenovo,IdeaPad Slim 3,2.0,45000,70,no,Normal,21000,20500
+laptop,Asus,TUF Gaming F15,1.5,72000,82,no,Heavy,42000,41000
+laptop,Dell,XPS 13,2.0,125000,88,yes,Light,68000,70000
+laptop,Acer,Aspire 5,3.0,42000,60,no,Heavy,16000,15000
+furniture,Sofa,3 Seater Fabric Sofa,2.0,40000,80,no,Normal,18000,18500
+furniture,Table,Wooden Dining Table,3.0,35000,75,no,Light,16000,15500
+furniture,Chair,Ergonomic Office Chair,1.0,18000,90,yes,Light,11000,11500
+furniture,Wardrobe,3 Door Wooden Closet,4.0,50000,65,no,Normal,18000,17000
+furniture,Bed,Queen Size Hydraulic Bed,2.0,45000,82,no,Light,24000,25000
+furniture,Sofa,Leather L-Shape Sofa,1.5,85000,88,yes,Light,48000,50000
+furniture,Table,Study Desk with Drawers,2.0,12000,70,no,Normal,5500,5200

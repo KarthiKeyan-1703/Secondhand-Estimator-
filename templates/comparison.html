@@ -1,0 +1,96 @@
+{% extends 'base.html' %}
+
+{% block title %}Compare Products - ValuMate AI{% endblock %}
+
+{% block content %}
+<div class="container my-4">
+    <div class="card border-0 shadow-lg rounded-4 overflow-hidden mb-4">
+        <div class="card-header bg-dark text-white p-4">
+            <h3 class="fw-bold mb-1"><i class="fa-solid fa-code-compare text-primary me-2"></i> Compare Two Used Products</h3>
+            <p class="text-secondary small mb-0">Select two evaluated products to analyze resale value differences side-by-side.</p>
+        </div>
+        <div class="card-body p-4 p-md-5">
+
+            <form method="POST" class="mb-4">
+                {% csrf_token %}
+                <div class="row g-3 align-items-end">
+                    <div class="col-md-5">
+                        <label class="form-label fw-semibold">Select Product A</label>
+                        <select name="estimate_1" class="form-select" required>
+                            <option value="">-- Choose Product A --</option>
+                            {% for est in user_estimates %}
+                                <option value="{{ est.id }}" {% if est1 and est1.id == est.id %}selected{% endif %}>{{ est.category }} - {{ est.brand }} {{ est.model }} (₹{{ est.estimated_price|floatformat:0 }})</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="col-md-5">
+                        <label class="form-label fw-semibold">Select Product B</label>
+                        <select name="estimate_2" class="form-select" required>
+                            <option value="">-- Choose Product B --</option>
+                            {% for est in user_estimates %}
+                                <option value="{{ est.id }}" {% if est2 and est2.id == est.id %}selected{% endif %}>{{ est.category }} - {{ est.brand }} {{ est.model }} (₹{{ est.estimated_price|floatformat:0 }})</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <button type="submit" class="btn btn-primary w-100 fw-bold"><i class="fa-solid fa-scale-balanced me-1"></i> Compare</button>
+                    </div>
+                </div>
+            </form>
+
+            {% if est1 and est2 %}
+                {% if recommendation_text %}
+                    <div class="alert alert-success border-success shadow-sm mb-4">
+                        <i class="fa-solid fa-trophy text-warning me-2"></i> <strong>Valuation Recommendation:</strong> {{ recommendation_text }}
+                    </div>
+                {% endif %}
+
+                <div class="table-responsive">
+                    <table class="table table-bordered align-middle text-center">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Metric / Feature</th>
+                                <th class="w-40 bg-primary bg-opacity-25">Product A ({{ est1.brand }} {{ est1.model }})</th>
+                                <th class="w-40 bg-success bg-opacity-25">Product B ({{ est2.brand }} {{ est2.model }})</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="fw-bold bg-light">Category</td>
+                                <td>{{ est1.category }}</td>
+                                <td>{{ est2.category }}</td>
+                            </tr>
+                            <tr>
+                                <td class="fw-bold bg-light">Estimated Resale Value</td>
+                                <td class="fw-bold fs-4 text-primary">₹{{ est1.estimated_price|floatformat:0 }}</td>
+                                <td class="fw-bold fs-4 text-success">₹{{ est2.estimated_price|floatformat:0 }}</td>
+                            </tr>
+                            <tr>
+                                <td class="fw-bold bg-light">Quick Sale Price</td>
+                                <td>₹{{ est1.quick_sale_price|floatformat:0 }}</td>
+                                <td>₹{{ est2.quick_sale_price|floatformat:0 }}</td>
+                            </tr>
+                            <tr>
+                                <td class="fw-bold bg-light">Recommended Listing</td>
+                                <td>₹{{ est1.recommended_listing_price|floatformat:0 }}</td>
+                                <td>₹{{ est2.recommended_listing_price|floatformat:0 }}</td>
+                            </tr>
+                            <tr>
+                                <td class="fw-bold bg-light">Market Baseline</td>
+                                <td>₹{{ est1.base_market_price|floatformat:0 }}</td>
+                                <td>₹{{ est2.base_market_price|floatformat:0 }}</td>
+                            </tr>
+                            <tr>
+                                <td class="fw-bold bg-light">Confidence Score</td>
+                                <td><span class="badge bg-info text-dark">{{ est1.confidence_score }}%</span></td>
+                                <td><span class="badge bg-info text-dark">{{ est2.confidence_score }}%</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            {% endif %}
+
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,113 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard - AI Second-Hand Product Value Estimator{% endblock %}
+
+{% block content %}
+<div class="container my-4">
+    <!-- Welcome Header -->
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 pb-2 border-bottom">
+        <div>
+            <h2 class="fw-bold mb-1">Welcome back, {{ user_name }}! 👋</h2>
+            <p class="text-muted mb-0">Overview of your product estimates, valuation stats, and historical metrics.</p>
+        </div>
+        <div class="mt-3 mt-md-0">
+            <a href="{% url 'estimate' %}" class="btn btn-primary shadow-sm"><i class="fa-solid fa-plus me-1"></i> New Estimate</a>
+        </div>
+    </div>
+
+    <!-- Summary Stats Cards -->
+    <div class="row g-3 mb-4">
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm rounded-3 bg-primary bg-opacity-10 border-start border-primary border-4">
+                <div class="card-body p-3">
+                    <div class="text-muted small">Total Estimates</div>
+                    <div class="fs-3 fw-bold text-primary">{{ total_estimates }}</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm rounded-3 bg-success bg-opacity-10 border-start border-success border-4">
+                <div class="card-body p-3">
+                    <div class="text-muted small">Average Resale Value</div>
+                    <div class="fs-3 fw-bold text-success">{{ avg_value_formatted }}</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm rounded-3 bg-info bg-opacity-10 border-start border-info border-4">
+                <div class="card-body p-3">
+                    <div class="text-muted small">Mobile Appraisals</div>
+                    <div class="fs-3 fw-bold text-info">{{ category_counts.Mobile }}</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm rounded-3 bg-warning bg-opacity-10 border-start border-warning border-4">
+                <div class="card-body p-3">
+                    <div class="text-muted small">Laptop / Furniture</div>
+                    <div class="fs-3 fw-bold text-warning">{{ category_counts.Laptop|add:category_counts.Furniture }}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Estimates Table -->
+    <div class="card border-0 shadow-sm rounded-4 mb-4">
+        <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+            <h5 class="fw-bold mb-0"><i class="fa-solid fa-list-check me-2 text-primary"></i> Recent Estimates</h5>
+            <a href="{% url 'history' %}" class="btn btn-sm btn-outline-secondary">View All History</a>
+        </div>
+        <div class="card-body p-0">
+            {% if estimates %}
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Category</th>
+                                <th>Product</th>
+                                <th>Estimated Value</th>
+                                <th>Recommended Listing</th>
+                                <th>Confidence</th>
+                                <th>Date</th>
+                                <th class="text-end">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for est in estimates %}
+                                <tr>
+                                    <td>
+                                        <span class="badge {% if est.category == 'Mobile' %}bg-primary{% elif est.category == 'Laptop' %}bg-success{% else %}bg-warning text-dark{% endif %}">
+                                            {{ est.category }}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <strong>{{ est.brand }}</strong> {{ est.model }}
+                                    </td>
+                                    <td class="fw-bold text-success">{{ est.formatted_price }}</td>
+                                    <td class="text-muted">₹{{ est.recommended_listing_price|floatformat:0 }}</td>
+                                    <td>
+                                        <div class="progress" style="height: 6px; width: 80px;">
+                                            <div class="progress-bar bg-info" role="progressbar" style="width: {{ est.confidence_score }}%;"></div>
+                                        </div>
+                                        <span class="small text-muted">{{ est.confidence_score }}%</span>
+                                    </td>
+                                    <td class="small text-muted">{{ est.created_at|slice:":10" }}</td>
+                                    <td class="text-end">
+                                        <a href="{% url 'result' est.id %}" class="btn btn-sm btn-outline-primary"><i class="fa-solid fa-eye"></i> View</a>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <div class="text-center py-5">
+                    <i class="fa-solid fa-folder-open text-muted display-4 mb-3"></i>
+                    <p class="text-muted">No estimates created yet.</p>
+                    <a href="{% url 'estimate' %}" class="btn btn-primary"><i class="fa-solid fa-calculator me-1"></i> Start First Estimate</a>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

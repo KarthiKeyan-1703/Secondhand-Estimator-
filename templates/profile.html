@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block title %}User Profile - ValuMate AI{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+                <div class="card-header bg-dark text-white p-4 text-center">
+                    <div class="avatar bg-primary text-white rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center display-5 fw-bold" style="width: 80px; height: 80px;">
+                        {{ user_obj.username|first|upper }}
+                    </div>
+                    <h3 class="fw-bold mb-0">{{ user_obj.first_name|default:user_obj.username }}</h3>
+                    <p class="text-secondary small mb-0">Registered User</p>
+                </div>
+                <div class="card-body p-4">
+                    <ul class="list-group list-group-flush mb-4">
+                        <li class="list-group-item d-flex justify-content-between align-items-center bg-transparent">
+                            <span class="text-muted"><i class="fa-solid fa-user me-2 text-primary"></i> Username</span>
+                            <span class="fw-bold">{{ user_obj.username }}</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center bg-transparent">
+                            <span class="text-muted"><i class="fa-solid fa-envelope me-2 text-primary"></i> Email</span>
+                            <span class="fw-bold">{{ user_obj.email }}</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center bg-transparent">
+                            <span class="text-muted"><i class="fa-solid fa-calculator me-2 text-primary"></i> Saved Estimates</span>
+                            <span class="badge bg-primary fs-6">{{ estimates_count }}</span>
+                        </li>
+                    </ul>
+
+                    <div class="d-flex gap-2">
+                        <a href="{% url 'dashboard' %}" class="btn btn-outline-secondary w-50">Dashboard</a>
+                        <a href="{% url 'logout' %}" class="btn btn-danger w-50">Logout</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

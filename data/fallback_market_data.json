@@ -1,0 +1,156 @@
+[
+  {
+    "category": "Mobile",
+    "brand": "Samsung",
+    "model": "Galaxy S23",
+    "title": "Samsung Galaxy S23 5G 128GB - Excellent Condition",
+    "price": 38500,
+    "condition": "Very Good",
+    "seller": "MobileZone Direct",
+    "listing_url": "https://www.ebay.com/itm/samsung-s23-demo-1",
+    "image_url": "https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=400"
+  },
+  {
+    "category": "Mobile",
+    "brand": "Samsung",
+    "model": "Galaxy S23",
+    "title": "Samsung Galaxy S23 (Phantom Black, 256GB)",
+    "price": 41000,
+    "condition": "Excellent",
+    "seller": "RefurbStore",
+    "listing_url": "https://www.ebay.com/itm/samsung-s23-demo-2",
+    "image_url": "https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=400"
+  },
+  {
+    "category": "Mobile",
+    "brand": "Samsung",
+    "model": "Galaxy S23",
+    "title": "Samsung S23 5G Pre-owned Good State",
+    "price": 36000,
+    "condition": "Good",
+    "seller": "GadgetExchange",
+    "listing_url": "https://www.ebay.com/itm/samsung-s23-demo-3",
+    "image_url": "https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=400"
+  },
+  {
+    "category": "Mobile",
+    "brand": "Apple",
+    "model": "iPhone 13",
+    "title": "Apple iPhone 13 128GB Midnight - Unlocked",
+    "price": 34500,
+    "condition": "Very Good",
+    "seller": "iStore Verified",
+    "listing_url": "https://www.ebay.com/itm/iphone13-demo-1",
+    "image_url": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400"
+  },
+  {
+    "category": "Mobile",
+    "brand": "Apple",
+    "model": "iPhone 13",
+    "title": "iPhone 13 Blue 256GB with Box & Cable",
+    "price": 37000,
+    "condition": "Excellent",
+    "seller": "AppleCertifiedPreowned",
+    "listing_url": "https://www.ebay.com/itm/iphone13-demo-2",
+    "image_url": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400"
+  },
+  {
+    "category": "Mobile",
+    "brand": "OnePlus",
+    "model": "OnePlus 11",
+    "title": "OnePlus 11 5G 16GB RAM 256GB Storage",
+    "price": 28500,
+    "condition": "Good",
+    "seller": "TechDealsIndia",
+    "listing_url": "https://www.ebay.com/itm/oneplus11-demo-1",
+    "image_url": "https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=400"
+  },
+  {
+    "category": "Laptop",
+    "brand": "Dell",
+    "model": "Inspiron",
+    "title": "Dell Inspiron 15 Core i5 11th Gen 16GB RAM 512GB SSD",
+    "price": 32000,
+    "condition": "Good",
+    "seller": "LaptopHub",
+    "listing_url": "https://www.ebay.com/itm/dell-inspiron-demo-1",
+    "image_url": "https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?w=400"
+  },
+  {
+    "category": "Laptop",
+    "brand": "Dell",
+    "model": "Inspiron",
+    "title": "Dell Inspiron 15.6 Inch FHD Laptop - Very Clean",
+    "price": 34000,
+    "condition": "Very Good",
+    "seller": "PCWorldUsed",
+    "listing_url": "https://www.ebay.com/itm/dell-inspiron-demo-2",
+    "image_url": "https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?w=400"
+  },
+  {
+    "category": "Laptop",
+    "brand": "HP",
+    "model": "Pavilion",
+    "title": "HP Pavilion 14 Ryzen 5 16GB 512GB SSD",
+    "price": 35000,
+    "condition": "Very Good",
+    "seller": "HPCertifiedReseller",
+    "listing_url": "https://www.ebay.com/itm/hp-pavilion-demo-1",
+    "image_url": "https://images.unsplash.com/photo-1525547719571-a2d4ac8945e2?w=400"
+  },
+  {
+    "category": "Laptop",
+    "brand": "Lenovo",
+    "model": "IdeaPad",
+    "title": "Lenovo IdeaPad Slim 3 Core i3 8GB SSD 512GB",
+    "price": 21500,
+    "condition": "Good",
+    "seller": "BudgetComputers",
+    "listing_url": "https://www.ebay.com/itm/lenovo-ideapad-demo-1",
+    "image_url": "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=400"
+  },
+  {
+    "category": "Furniture",
+    "brand": "Generic",
+    "model": "Sofa",
+    "title": "3-Seater Premium Fabric Sofa - Dark Grey",
+    "price": 18500,
+    "condition": "Good",
+    "seller": "HomeDecorResale",
+    "listing_url": "https://www.ebay.com/itm/sofa-demo-1",
+    "image_url": "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=400"
+  },
+  {
+    "category": "Furniture",
+    "brand": "IKEA",
+    "model": "Table",
+    "title": "Wooden Dining Table 4 Chairs Included",
+    "price": 16000,
+    "condition": "Very Good",
+    "seller": "FurniStore",
+    "listing_url": "https://www.ebay.com/itm/table-demo-1",
+    "image_url": "https://images.unsplash.com/photo-1530018607912-eff2daa1bac4?w=400"
+  },
+  {
+    "category": "Furniture",
+    "brand": "Featherlite",
+    "model": "Chair",
+    "title": "Ergonomic Mesh Office Chair with Lumbar Support",
+    "price": 8500,
+    "condition": "Excellent",
+    "seller": "OfficeFurnitureClearance",
+    "listing_url": "https://www.ebay.com/itm/chair-demo-1",
+    "image_url": "https://images.unsplash.com/photo-1580481072645-022f9a6d8310?w=400"
+  },
+  {
+    "category": "Furniture",
+    "brand": "Godrej",
+    "model": "Wardrobe",
+    "title": "Godrej 3-Door Metal Wardrobe with Mirror",
+    "price": 17500,
+    "condition": "Good",
+    "seller": "SecondHandFurniture",
+    "listing_url": "https://www.ebay.com/itm/wardrobe-demo-1",
+    "image_url": "https://images.unsplash.com/photo-1595428774223-ef52624120d2?w=400"
+  }
+]

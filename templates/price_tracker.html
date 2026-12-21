@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+
+{% block title %}Price Alert Tracker - ValuMate AI{% endblock %}
+
+{% block content %}
+<div class="container my-4">
+    <div class="card border-0 shadow-lg rounded-4 overflow-hidden mb-4">
+        <div class="card-header bg-dark text-white p-4">
+            <h3 class="fw-bold mb-1"><i class="fa-solid fa-bell text-warning me-2"></i> Price Tracker & Resale Alerts</h3>
+            <p class="text-secondary small mb-0">Set target resale prices and trigger alerts when market valuations exceed target figures.</p>
+        </div>
+        <div class="card-body p-4 p-md-5">
+
+            <!-- Create Tracker Form -->
+            <form method="POST" class="mb-5 p-4 bg-light rounded-4 border">
+                {% csrf_token %}
+                <h5 class="fw-bold mb-3"><i class="fa-solid fa-plus-circle text-primary me-2"></i> Create New Price Alert</h5>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Select Evaluated Product</label>
+                        <select name="estimate_id" class="form-select" required>
+                            <option value="">-- Choose Product --</option>
+                            {% for est in user_estimates %}
+                                <option value="{{ est.id }}">{{ est.brand }} {{ est.model }} (Current: ₹{{ est.estimated_price|floatformat:0 }})</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label fw-semibold">Target Resale Price (₹)</label>
+                        <input type="number" name="target_price" class="form-control" placeholder="e.g. 30000" min="0" required>
+                    </div>
+                    <div class="col-md-2 d-flex align-items-end">
+                        <button type="submit" class="btn btn-primary w-100 fw-bold"><i class="fa-solid fa-bell me-1"></i> Track</button>
+                    </div>
+                </div>
+            </form>
+
+            <!-- Active Trackers List -->
+            <h5 class="fw-bold mb-3">Active Price Trackers</h5>
+            {% if trackers %}
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Product</th>
+                                <th>Current Estimate</th>
+                                <th>Target Resale Price</th>
+                                <th>Alert Status</th>
+                                <th>Created Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for tr in trackers %}
+                                <tr>
+                                    <td class="fw-bold">{{ tr.product_title }}</td>
+                                    <td class="text-success fw-bold">{{ tr.current_fmt }}</td>
+                                    <td class="text-primary fw-bold">{{ tr.target_fmt }}</td>
+                                    <td>
+                                        {% if tr.is_alert_active %}
+                                            <span class="badge bg-success p-2"><i class="fa-solid fa-bell me-1"></i> Target Reached!</span>
+                                        {% else %}
+                                            <span class="badge bg-secondary p-2"><i class="fa-solid fa-clock me-1"></i> Monitoring Market</span>
+                                        {% endif %}
+                                    </td>
+                                    <td class="small text-muted">{{ tr.created_at|slice:":10" }}</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <div class="text-center py-4 text-muted">
+                    <i class="fa-solid fa-bell-slash fs-2 mb-2"></i>
+                    <p class="mb-0">No active price trackers created yet.</p>
+                </div>
+            {% endif %}
+
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,194 @@
+{% extends 'base.html' %}
+
+{% block title %}Estimate Product Value - ValuMate AI{% endblock %}
+
+{% block content %}
+<div class="container my-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+                <div class="card-header bg-dark text-white p-4">
+                    <h3 class="fw-bold mb-1"><i class="fa-solid fa-calculator text-primary me-2"></i> Estimate Product Resale Value</h3>
+                    <p class="text-secondary small mb-0">Enter your product details and optionally add a photo for condition scoring and market comparison.</p>
+                </div>
+                <div class="card-body p-4 p-md-5">
+
+                    <!-- Category Selector Nav Tabs -->
+                    <ul class="nav nav-pills nav-justified mb-4 p-2 bg-light rounded-3" id="categoryTabs" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link {% if selected_category == 'Mobile' %}active{% endif %} fw-semibold" id="mobile-tab" data-bs-toggle="pill" data-bs-target="#mobile-pane" type="button" onclick="setCategory('Mobile')">
+                                <i class="fa-solid fa-mobile-screen-button me-2"></i> Mobile Phone
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link {% if selected_category == 'Laptop' %}active{% endif %} fw-semibold" id="laptop-tab" data-bs-toggle="pill" data-bs-target="#laptop-pane" type="button" onclick="setCategory('Laptop')">
+                                <i class="fa-solid fa-laptop me-2"></i> Laptop Computer
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link {% if selected_category == 'Furniture' %}active{% endif %} fw-semibold" id="furniture-tab" data-bs-toggle="pill" data-bs-target="#furniture-pane" type="button" onclick="setCategory('Furniture')">
+                                <i class="fa-solid fa-couch me-2"></i> Furniture
+                            </button>
+                        </li>
+                    </ul>
+
+                    {% if mobile_form.errors or laptop_form.errors or furniture_form.errors %}
+                    <div class="alert alert-danger mb-4 shadow-sm rounded-3">
+                        <h6 class="fw-bold mb-2"><i class="fa-solid fa-circle-exclamation me-2"></i> Please correct the errors in the form:</h6>
+                        <ul class="mb-0 ps-3 small">
+                            {% for field in mobile_form %}
+                                {% for error in field.errors %}
+                                    <li><strong>Mobile {{ field.label }}:</strong> {{ error }}</li>
+                                {% endfor %}
+                            {% endfor %}
+                            {% for field in laptop_form %}
+                                {% for error in field.errors %}
+                                    <li><strong>Laptop {{ field.label }}:</strong> {{ error }}</li>
+                                {% endfor %}
+                            {% endfor %}
+                            {% for field in furniture_form %}
+                                {% for error in field.errors %}
+                                    <li><strong>Furniture {{ field.label }}:</strong> {{ error }}</li>
+                                {% endfor %}
+                            {% endfor %}
+                        </ul>
+                    </div>
+                    {% endif %}
+
+                    <form method="POST" enctype="multipart/form-data" id="estimateForm">
+                        {% csrf_token %}
+                        <input type="hidden" name="selected_category" id="selectedCategoryInput" value="{{ selected_category }}">
+
+                        <div class="tab-content" id="categoryTabContent">
+
+                            <!-- Mobile Category Form -->
+                            <div class="tab-pane fade {% if selected_category == 'Mobile' %}show active{% endif %}" id="mobile-pane">
+                                <h5 class="fw-bold mb-3 text-primary"><i class="fa-solid fa-mobile me-2"></i> Mobile Specifications</h5>
+                                <div class="row g-3">
+                                    <div class="col-md-6"><label class="form-label fw-semibold">Brand *</label>{{ mobile_form.brand }}</div>
+                                    <div class="col-md-6"><label class="form-label fw-semibold">Model *</label>{{ mobile_form.model }}</div>
+                                    <div class="col-md-4"><label class="form-label fw-semibold">Storage Capacity</label>{{ mobile_form.storage }}</div>
+                                    <div class="col-md-4"><label class="form-label fw-semibold">RAM</label>{{ mobile_form.ram }}</div>
+                                    <div class="col-md-4"><label class="form-label fw-semibold">Year of Purchase</label>{{ mobile_form.year_of_purchase }}</div>
+                                    <div class="col-md-6"><label class="form-label fw-semibold">Original Price (₹) *</label>{{ mobile_form.original_purchase_price }}</div>
+                                    <div class="col-md-6"><label class="form-label fw-semibold">Current Age (Years) *</label>{{ mobile_form.current_age }}</div>
+                                    <div class="col-md-6"><label class="form-label fw-semibold">Declared Condition *</label>{{ mobile_form.condition }}</div>
+                                    <div class="col-md-6"><label class="form-label fw-semibold">Battery Health % / State</label>{{ mobile_form.battery_health }}</div>
+                                    <div class="col-md-6"><label class="form-label fw-semibold">Screen Condition</label>{{ mobile_form.screen_condition }}</div>
+                                    <div class="col-md-6"><label class="form-label fw-semibold">Body Condition</label>{{ mobile_form.body_condition }}</div>
+                                    <div class="col-md-4"><label class="form-label fw-semibold">Warranty Status</label>{{ mobile_form.warranty_availability }}</div>
+                                    <div class="col-md-4"><label class="form-label fw-semibold">Accessories Included</label>{{ mobile_form.accessories }}</div>
+                                    <div class="col-md-4"><label class="form-label fw-semibold">Usage Level</label>{{ mobile_form.usage_level }}</div>
+                                    <div class="col-md-6"><label class="form-label fw-semibold">Location (City) *</label>{{ mobile_form.location }}</div>
+                                    <div class="col-md-6"><label class="form-label fw-semibold">Product Image (Optional, Max 10MB)</label>{{ mobile_form.product_image }}</div>
+                                    <div class="col-12"><label class="form-label fw-semibold">Additional Description</label>{{ mobile_form.additional_description }}</div>
+                                </div>
+                            </div>
+
+                            <!-- Laptop Category Form -->
+                            <div class="tab-pane fade {% if selected_category == 'Laptop' %}show active{% endif %}" id="laptop-pane">
+                                <h5 class="fw-bold mb-3 text-success"><i class="fa-solid fa-laptop me-2"></i> Laptop Specifications</h5>
+                                <div class="row g-3">
+                                    <div class="col-md-6"><label class="form-label fw-semibold">Brand *</label>{{ laptop_form.brand }}</div>
+                                    <div class="col-md-6"><label class="form-label fw-semibold">Model *</label>{{ laptop_form.model }}</div>
+                                    <div class="col-md-4"><label class="form-label fw-semibold">Processor (CPU)</label>{{ laptop_form.processor }}</div>
+                                    <div class="col-md-4"><label class="form-label fw-semibold">RAM</label>{{ laptop_form.ram }}</div>
+                                    <div class="col-md-4"><label class="form-label fw-semibold">Storage (SSD/HDD)</label>{{ laptop_form.storage }}</div>
+                                    <div class="col-md-4"><label class="form-label fw-semibold">GPU (Graphics)</label>{{ laptop_form.gpu }}</div>
+                                    <div class="col-md-4"><label class="form-label fw-semibold">Screen Size</label>{{ laptop_form.screen_size }}</div>
+                                    <div class="col-md-4"><label class="form-label fw-semibold">Year of Purchase</label>{{ laptop_form.year_of_purchase }}</div>
+                                    <div class="col-md-6"><label class="form-label fw-semibold">Original Price (₹) *</label>{{ laptop_form.original_purchase_price }}</div>
+                                    <div class="col-md-6"><label class="form-label fw-semibold">Current Age (Years) *</label>{{ laptop_form.current_age }}</div>
+                                    <div class="col-md-6"><label class="form-label fw-semibold">Declared Condition *</label>{{ laptop_form.condition }}</div>
+                                    <div class="col-md-6"><label class="form-label fw-semibold">Battery Runtime / Health</label>{{ laptop_form.battery_condition }}</div>
+                                    <div class="col-md-4"><label class="form-label fw-semibold">Warranty</label>{{ laptop_form.warranty }}</div>
+                                    <div class="col-md-4"><label class="form-label fw-semibold">Accessories</label>{{ laptop_form.accessories }}</div>
+                                    <div class="col-md-4"><label class="form-label fw-semibold">Usage Level</label>{{ laptop_form.usage_level }}</div>
+                                    <div class="col-md-6"><label class="form-label fw-semibold">Location *</label>{{ laptop_form.location }}</div>
+                                    <div class="col-md-6"><label class="form-label fw-semibold">Product Image (Optional, Max 10MB)</label>{{ laptop_form.product_image }}</div>
+                                    <div class="col-12"><label class="form-label fw-semibold">Additional Specs & Description</label>{{ laptop_form.additional_description }}</div>
+                                </div>
+                            </div>
+
+                            <!-- Furniture Category Form -->
+                            <div class="tab-pane fade {% if selected_category == 'Furniture' %}show active{% endif %}" id="furniture-pane">
+                                <h5 class="fw-bold mb-3 text-warning"><i class="fa-solid fa-couch me-2"></i> Furniture Specifications</h5>
+                                <div class="row g-3">
+                                    <div class="col-md-6"><label class="form-label fw-semibold">Furniture Type * (Sofa, Bed, Table)</label>{{ furniture_form.furniture_type }}</div>
+                                    <div class="col-md-6"><label class="form-label fw-semibold">Brand / Manufacturer</label>{{ furniture_form.brand }}</div>
+                                    <div class="col-md-6"><label class="form-label fw-semibold">Material * (Teak Wood, Metal, Leather)</label>{{ furniture_form.material }}</div>
+                                    <div class="col-md-6"><label class="form-label fw-semibold">Dimensions (LxWxH)</label>{{ furniture_form.dimensions }}</div>
+                                    <div class="col-md-4"><label class="form-label fw-semibold">Age (Years) *</label>{{ furniture_form.age }}</div>
+                                    <div class="col-md-4"><label class="form-label fw-semibold">Original Price (₹) *</label>{{ furniture_form.original_purchase_price }}</div>
+                                    <div class="col-md-4"><label class="form-label fw-semibold">Declared Condition *</label>{{ furniture_form.condition }}</div>
+                                    <div class="col-md-6"><label class="form-label fw-semibold">Usage Intensity</label>{{ furniture_form.usage_level }}</div>
+                                    <div class="col-md-6"><label class="form-label fw-semibold">Damage & Stain Details</label>{{ furniture_form.damage_details }}</div>
+                                    <div class="col-md-6"><label class="form-label fw-semibold">Location *</label>{{ furniture_form.location }}</div>
+                                    <div class="col-md-6"><label class="form-label fw-semibold">Product Image (Optional, Max 10MB)</label>{{ furniture_form.product_image }}</div>
+                                    <div class="col-12"><label class="form-label fw-semibold">Additional Description</label>{{ furniture_form.additional_description }}</div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <hr class="my-4">
+
+                        <button type="submit" class="btn btn-primary btn-lg w-100 fw-bold shadow">
+                            <i class="fa-solid fa-calculator me-2"></i> Estimate Resale Value
+                        </button>
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    function setCategory(cat) {
+        document.getElementById('selectedCategoryInput').value = cat;
+        updateTabState(cat);
+    }
+
+    function updateTabState(activeCat) {
+        const categories = ['Mobile', 'Laptop', 'Furniture'];
+        categories.forEach(cat => {
+            const paneId = cat.toLowerCase() + '-pane';
+            const pane = document.getElementById(paneId);
+            if (pane) {
+                const inputs = pane.querySelectorAll('input, select, textarea');
+                const isActive = (cat.toLowerCase() === activeCat.toLowerCase());
+                inputs.forEach(input => {
+                    input.disabled = !isActive;
+                });
+            }
+        });
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        const activeCat = document.getElementById('selectedCategoryInput').value || 'Mobile';
+        updateTabState(activeCat);
+
+        // Ensure Bootstrap tab switching updates form state
+        document.querySelectorAll('button[data-bs-toggle="pill"]').forEach(function(tabEl) {
+            tabEl.addEventListener('shown.bs.tab', function(event) {
+                const targetId = event.target.getAttribute('data-bs-target');
+                if (targetId === '#mobile-pane') setCategory('Mobile');
+                else if (targetId === '#laptop-pane') setCategory('Laptop');
+                else if (targetId === '#furniture-pane') setCategory('Furniture');
+            });
+        });
+
+        // Ensure active tab fields are enabled right before submit
+        const form = document.getElementById('estimateForm');
+        if (form) {
+            form.addEventListener('submit', function() {
+                const cat = document.getElementById('selectedCategoryInput').value || 'Mobile';
+                updateTabState(cat);
+            });
+        }
+    });
+</script>
+{% endblock %}

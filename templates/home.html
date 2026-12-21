@@ -1,0 +1,124 @@
+{% extends 'base.html' %}
+
+{% block title %}Home — ValuMate AI{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row align-items-center my-5 py-4 rounded-4 shadow-lg bg-hero-gradient text-white">
+        <div class="col-lg-7 p-5">
+            <span class="badge bg-primary bg-opacity-25 text-primary border border-primary px-3 py-2 mb-3 rounded-pill">
+                <i class="fa-solid fa-tag me-1"></i> Resale price estimator
+            </span>
+            <h1 class="display-4 fw-bold mb-3">Estimate the Value of Your Used Product</h1>
+            <p class="lead mb-4 text-light text-opacity-75">
+                Get a realistic resale range using your product details, condition notes, and comparable market listings.
+            </p>
+            <div class="d-flex flex-wrap gap-3">
+                <a href="{% url 'estimate' %}" class="btn btn-primary btn-lg px-4 shadow">
+                    <i class="fa-solid fa-calculator me-2"></i> Estimate Now
+                </a>
+                {% if not user.is_authenticated %}
+                    <a href="{% url 'login' %}" class="btn btn-outline-light btn-lg px-4">
+                        <i class="fa-solid fa-right-to-bracket me-2"></i> Login
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+        <div class="col-lg-5 p-4 text-center">
+            <div class="hero-icon-card bg-dark bg-opacity-50 p-4 rounded-4 border border-secondary border-opacity-25 shadow">
+                <i class="fa-solid fa-chart-line display-1 text-primary mb-3"></i>
+                <h5 class="fw-bold">Condition + Market Pricing</h5>
+                <p class="small text-secondary mb-0">Combines Gemini condition scoring, eBay listings (or sample market data), and a Random Forest model.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="my-5">
+        <div class="text-center mb-4">
+            <h2 class="fw-bold">Supported Product Categories</h2>
+            <p class="text-muted">Select a category to begin tailored resale price evaluation.</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm hover-lift rounded-4 overflow-hidden">
+                    <div class="card-body p-4 text-center">
+                        <div class="category-icon bg-primary bg-opacity-10 text-primary rounded-circle mb-3 mx-auto d-flex align-items-center justify-content-center" style="width:70px; height:70px;">
+                            <i class="fa-solid fa-mobile-screen-button fs-2"></i>
+                        </div>
+                        <h4 class="fw-bold">Mobile</h4>
+                        <p class="text-muted small">Evaluate smartphones with specs like storage, RAM, battery health, screen condition, warranty, and brand market value.</p>
+                        <a href="{% url 'estimate' %}?category=Mobile" class="btn btn-outline-primary rounded-pill w-100">
+                            Estimate Mobile <i class="fa-solid fa-arrow-right ms-1"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm hover-lift rounded-4 overflow-hidden">
+                    <div class="card-body p-4 text-center">
+                        <div class="category-icon bg-success bg-opacity-10 text-success rounded-circle mb-3 mx-auto d-flex align-items-center justify-content-center" style="width:70px; height:70px;">
+                            <i class="fa-solid fa-laptop fs-2"></i>
+                        </div>
+                        <h4 class="fw-bold">Laptop</h4>
+                        <p class="text-muted small">Estimate pre-owned laptops by processor, SSD/RAM, GPU, battery runtime, physical chassis wear, and market median.</p>
+                        <a href="{% url 'estimate' %}?category=Laptop" class="btn btn-outline-success rounded-pill w-100">
+                            Estimate Laptop <i class="fa-solid fa-arrow-right ms-1"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm hover-lift rounded-4 overflow-hidden">
+                    <div class="card-body p-4 text-center">
+                        <div class="category-icon bg-warning bg-opacity-10 text-warning rounded-circle mb-3 mx-auto d-flex align-items-center justify-content-center" style="width:70px; height:70px;">
+                            <i class="fa-solid fa-couch fs-2"></i>
+                        </div>
+                        <h4 class="fw-bold">Furniture</h4>
+                        <p class="text-muted small">Appraise sofas, dining sets, beds, wardrobes, and chairs based on material quality, age, structural defects, and dimensions.</p>
+                        <a href="{% url 'estimate' %}?category=Furniture" class="btn btn-outline-warning rounded-pill w-100">
+                            Estimate Furniture <i class="fa-solid fa-arrow-right ms-1"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="my-5 p-5 bg-light rounded-4 border shadow-sm">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold">How It Works</h2>
+            <p class="text-muted">Four quick steps from specs to a suggested listing price</p>
+        </div>
+        <div class="row g-4 text-center">
+            <div class="col-md-3">
+                <div class="step-card">
+                    <div class="step-number bg-primary text-white rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center fw-bold fs-4" style="width:50px; height:50px;">1</div>
+                    <h5 class="fw-bold">Enter Details</h5>
+                    <p class="text-muted small">Fill in specs, age, original purchase price, and upload optional photos.</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="step-card">
+                    <div class="step-number bg-info text-white rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center fw-bold fs-4" style="width:50px; height:50px;">2</div>
+                    <h5 class="fw-bold">AI Analyzes Condition</h5>
+                    <p class="text-muted small">Google Gemini AI evaluates physical condition, wear, visible damage, and features.</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="step-card">
+                    <div class="step-number bg-secondary text-white rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center fw-bold fs-4" style="width:50px; height:50px;">3</div>
+                    <h5 class="fw-bold">Market Data Compared</h5>
+                    <p class="text-muted small">Retrieves comparable listings, filters out outliers, and calculates the median price.</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="step-card">
+                    <div class="step-number bg-success text-white rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center fw-bold fs-4" style="width:50px; height:50px;">4</div>
+                    <h5 class="fw-bold">Get Estimated Value</h5>
+                    <p class="text-muted small">Receive fair market price, quick sale price, recommended listing price, and seller tips.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
